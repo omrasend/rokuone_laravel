@@ -1,0 +1,111 @@
+/* Reset & Base Styles */
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    line-height: 1.6;
+    background-color: #f1f5f9;
+    color: #334155;
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+}
+
+/* Navbar */
+nav {
+    background-color: #0f172a;
+    padding: 1rem 2rem;
+    box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+}
+
+nav a {
+    color: #94a3b8;
+    text-decoration: none;
+    font-weight: 600;
+    margin-right: 20px;
+    transition: color 0.2s ease;
+}
+
+nav a:hover {
+    color: #38bdf8;
+}
+
+/* Main Container */
+main {
+    flex: 1;
+    max-width: 900px;
+    width: 100%;
+    margin: 40px auto;
+    padding: 30px;
+    background: #ffffff;
+    border-radius: 12px;
+    box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+}
+
+h1, h2 {
+    color: #1e293b;
+    margin-bottom: 20px;
+}
+
+/* Device Cards Grid */
+.device-card {
+    border: 1px solid #e2e8f0;
+    border-radius: 8px;
+    padding: 20px;
+    margin-bottom: 15px;
+    background-color: #f8fafc;
+    transition: transform 0.2s, box-shadow 0.2s;
+}
+
+.device-card:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 4px 12px rgba(0,0,0,0.05);
+}
+
+.device-card h3 a {
+    color: #0284c7;
+    text-decoration: none;
+}
+
+.device-card h3 a:hover {
+    text-decoration: underline;
+}
+
+.device-card p {
+    margin-top: 5px;
+    font-size: 0.95rem;
+}
+
+/* Badges Status */
+.badge-active {
+    display: inline-block;
+    padding: 2px 8px;
+    background-color: #dcfce7;
+    color: #166534;
+    border-radius: 4px;
+    font-weight: bold;
+    font-size: 0.85rem;
+}
+
+.badge-inactive {
+    display: inline-block;
+    padding: 2px 8px;
+    background-color: #fee2e2;
+    color: #991b1b;
+    border-radius: 4px;
+    font-weight: bold;
+    font-size: 0.85rem;
+}
+
+/* Footer */
+footer {
+    text-align: center;
+    padding: 20px;
+    background-color: #e2e8f0;
+    color: #64748b;
+    font-size: 0.875rem;
+}

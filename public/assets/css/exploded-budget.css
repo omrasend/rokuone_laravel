@@ -1,0 +1,109 @@
+/* Premium exploded pie for the overview; independent of external chart libraries. */
+.budget-overview{background:#fff;border:1px solid #e5e8f4;border-radius:19px;padding:25px;margin-bottom:23px;box-shadow:0 12px 32px #27346b0d;overflow:hidden}
+.budget-overview-head{display:flex;align-items:center;gap:16px;margin-bottom:15px}.budget-overview-icon{width:55px;height:55px;border-radius:15px;display:grid;place-items:center;background:#e9edff;color:#5c54d8;font-size:24px;flex:none}.budget-overview h2{font:800 21px Manrope,sans-serif;letter-spacing:-.5px;color:#202d50;margin:0 0 6px}.budget-overview-head p{font-size:12px;color:#7d8aa3;margin:0}
+.budget-overview-grid{display:grid;grid-template-columns:minmax(0,1.12fr) minmax(310px,1fr);gap:24px;align-items:center}.budget-pie-area{min-width:0;display:flex;flex-direction:column;align-items:center}.budget-exploded-chart{width:100%;max-width:390px;height:auto;overflow:visible;display:block}.budget-slice-details{display:flex;justify-content:center;align-items:stretch;flex-wrap:wrap;gap:12px;margin-top:-4px;width:100%}.budget-slice-detail{display:flex;gap:8px;padding:11px 13px;border:1px solid #ecebf5;border-radius:12px;min-width:205px;max-width:100%;background:#fcfcff}.budget-color-mark{width:9px;height:38px;border-radius:8px;flex:none;background:#6856db}.budget-remaining .budget-color-mark{background:#f58c6f}.budget-slice-detail div{min-width:0;display:flex;flex-direction:column;gap:3px}.budget-slice-detail span:not(.budget-color-mark){font-size:11px;color:#66758e}.budget-slice-detail strong{font-size:21px;line-height:1.1;color:#5844c8}.budget-remaining strong{color:#d96c4b}.budget-slice-detail small{font-size:11px;font-weight:700;color:#253454;font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
+.budget-total-cards{display:grid;gap:15px}.budget-total-card{display:flex;align-items:center;gap:15px;padding:20px 17px;border:1px solid transparent;border-radius:16px;min-width:0}.budget-card-pagu{background:#eaf3ff;border-color:#d8e8ff}.budget-card-realisasi{background:#f0edff;border-color:#e1dcff}.budget-card-sisa{background:#fff0e8;border-color:#ffe3d4}.budget-card-icon{width:55px;height:55px;border-radius:13px;display:grid;place-items:center;background:#d7e9ff;color:#285da2;font-size:24px;flex:none}.budget-card-realisasi .budget-card-icon{background:#e2dbff;color:#6448d5}.budget-card-sisa .budget-card-icon{background:#ffddcb;color:#dd734d}.budget-card-main{min-width:0;flex:1;display:flex;flex-direction:column;gap:10px}.budget-card-main>b{font-size:14px;color:#263353;line-height:1.1}.budget-card-main>strong{font:800 clamp(14px,1.62vw,22px) Manrope,sans-serif;letter-spacing:-.35px;color:#173a82;font-variant-numeric:tabular-nums;overflow-wrap:anywhere;line-height:1.12}.budget-card-side{flex:none;display:flex;align-items:center;justify-content:flex-end;min-width:114px;padding-left:18px;border-left:2px solid rgba(35,69,125,.12)}.budget-card-side>span{padding:8px 12px;border-radius:999px;background:#dceaff;color:#2a58a2;font-size:12px;font-weight:800;white-space:nowrap;line-height:1}.budget-card-realisasi .budget-card-side>span{background:#eadfff;color:#8040d0}.budget-card-sisa .budget-card-side>span{background:#ffe0cc;color:#ef7e1a}
+html[data-theme=dark] .budget-overview{background:#19283d;border-color:#34445f}html[data-theme=dark] .budget-overview h2,html[data-theme=dark] .budget-slice-detail small{color:#ecf1ff}html[data-theme=dark] .budget-slice-detail{background:#22324b;border-color:#3b4b66}html[data-theme=dark] .budget-total-card{background:#253650;border-color:#3c4b65}html[data-theme=dark] .budget-card-top b,html[data-theme=dark] .budget-card-main>strong,.budget-card-main>b{color:#f0f3ff}.budget-card-side{border-left-color:rgba(235,242,255,.18)}
+@media(max-width:1100px){.budget-overview-grid{grid-template-columns:1fr}.budget-exploded-chart{max-width:330px}.budget-total-cards{grid-template-columns:repeat(3,minmax(0,1fr))}.budget-total-card{padding:15px;gap:8px;align-items:flex-start}.budget-card-icon{width:36px;height:36px;font-size:17px}.budget-card-main>strong{font-size:14px}.budget-card-side{min-width:92px;padding-left:10px}}
+@media(max-width:700px){.budget-overview{padding:17px}.budget-overview h2{font-size:18px}.budget-overview-grid{gap:12px}.budget-total-cards{grid-template-columns:1fr}.budget-total-card{align-items:center}.budget-card-main>strong{font-size:clamp(15px,4vw,21px)}.budget-slice-detail{min-width:180px}}
+@media print{.budget-overview,.budget-slice-detail,.budget-total-card{break-inside:avoid;box-shadow:none;-webkit-print-color-adjust:exact;print-color-adjust:exact}}
+
+/* V25: One chart below report header, no duplicate four-card summary in Ikhtisar. */
+.ikhtisar-native .budget-overview{margin:18px 0 22px;padding:24px;border:1px solid #dce6f5;background:linear-gradient(120deg,#fff 0%,#f6faff 100%);border-radius:18px;box-shadow:0 8px 24px #204a8310;font-family:'DM Sans',Arial,sans-serif}
+.ikhtisar-native .budget-overview-head{margin-bottom:10px}.ikhtisar-native .budget-overview h2{font-size:clamp(18px,2vw,25px);background:none;border:0;padding:0;margin:0 0 6px}.ikhtisar-native .budget-overview-head p{font-size:12px}.ikhtisar-native .budget-overview-grid{grid-template-columns:1fr;justify-items:center}.ikhtisar-native .budget-pie-area{width:100%;}.ikhtisar-native .budget-exploded-chart{max-width:475px;max-height:490px;width:min(100%,475px);height:auto}.ikhtisar-native .budget-slice-details{width:100%;max-width:790px;margin:12px auto 0;gap:15px}.ikhtisar-native .budget-slice-detail{flex:1;min-width:min(100%,245px);padding:15px 18px;background:#fff}.ikhtisar-native .budget-slice-detail span:not(.budget-color-mark){font-size:13px}.ikhtisar-native .budget-slice-detail strong{font-size:25px;color:#1269b5}.ikhtisar-native .budget-slice-detail small{font-size:14px}.ikhtisar-native .budget-remaining .budget-color-mark{background:#e4a253}.ikhtisar-native .budget-realized .budget-color-mark{background:#237dbf}.ikhtisar-native .budget-remaining strong{color:#bc7438}
+@media(max-width:600px){.ikhtisar-native .budget-overview{padding:13px}.ikhtisar-native .budget-slice-details{flex-direction:column}.ikhtisar-native .budget-slice-detail{width:100%;min-width:0}}
+
+/* V26: true exploded cake chart and metrics to the right, even in embedded Ikhtisar. */
+.ikhtisar-native .budget-outward .budget-overview-grid{display:grid;grid-template-columns:minmax(0,1.08fr) minmax(340px,1fr);gap:26px;align-items:center;justify-items:stretch}
+.ikhtisar-native .budget-outward .budget-exploded-chart{width:100%;max-width:530px;max-height:none}
+.ikhtisar-native .budget-outward .budget-total-cards{display:grid;grid-template-columns:1fr;gap:15px;width:100%}
+.ikhtisar-native .budget-outward .budget-total-card{display:flex;align-items:center;padding:19px 17px;gap:15px}
+.ikhtisar-native .budget-outward .budget-card-icon{width:51px;height:51px;font-size:22px}
+.ikhtisar-native .budget-outward .budget-card-main>b{font-size:13px}
+.ikhtisar-native .budget-outward .budget-card-main>strong{font-size:clamp(16px,1.65vw,23px)}
+.ikhtisar-native .budget-outward .budget-card-side>span{font-size:10px}
+@media(max-width:1000px){.ikhtisar-native .budget-outward .budget-overview-grid{grid-template-columns:1fr}.ikhtisar-native .budget-outward .budget-total-cards{grid-template-columns:1fr}.ikhtisar-native .budget-outward .budget-exploded-chart{max-width:440px}}
+@media(max-width:560px){.ikhtisar-native .budget-outward .budget-card-main>strong{font-size:16px}.ikhtisar-native .budget-outward .budget-total-card{padding:13px}}
+
+
+/* V27: smaller exploded chart shifted left, center shows percentage only, right cards full-height. */
+.ikhtisar-native .budget-v27 .budget-overview-grid{grid-template-columns:minmax(0,0.92fr) minmax(360px,1.08fr);gap:22px;align-items:stretch}
+.ikhtisar-native .budget-v27 .budget-pie-area{justify-content:center;align-items:flex-start;padding-left:4px}
+.ikhtisar-native .budget-v27 .budget-exploded-chart{max-width:430px;width:min(100%,430px);margin:0 auto 0 0;display:block}
+.ikhtisar-native .budget-v27 .budget-total-cards{height:100%;grid-template-rows:repeat(3,1fr);align-content:stretch}
+.ikhtisar-native .budget-v27 .budget-total-card{height:100%;min-height:96px}
+.ikhtisar-native .budget-v27 .budget-card-main>strong{font-size:clamp(17px,1.5vw,21px)}
+.ikhtisar-native .budget-v27 .budget-card-top b{font-size:14px}
+.ikhtisar-native .budget-v27 .budget-card-top span{font-size:11px}
+.ikhtisar-native .budget-v27 .budget-overview-head{margin-bottom:10px}
+.ikhtisar-native .budget-v27 .budget-overview-head p{max-width:760px}
+@media(max-width:1000px){.ikhtisar-native .budget-v27 .budget-overview-grid{grid-template-columns:1fr;gap:16px}.ikhtisar-native .budget-v27 .budget-pie-area{align-items:center;padding-left:0}.ikhtisar-native .budget-v27 .budget-exploded-chart{margin:0 auto}.ikhtisar-native .budget-v27 .budget-total-cards{grid-template-rows:none;height:auto}}
+
+/* V30: match approved overview: no additional chart heading, no cramped chart area. */
+.ikhtisar-native .budget-v27{margin-top:16px;padding:16px 15px 15px;}
+.ikhtisar-native .budget-v27 .budget-overview-grid{grid-template-columns:minmax(0,1fr) minmax(0,1.04fr);gap:22px;align-items:center;}
+.ikhtisar-native .budget-v27 .budget-pie-area{align-items:flex-start;justify-content:center;overflow:visible;}
+.ikhtisar-native .budget-v27 .budget-exploded-chart{width:100%;max-width:550px;overflow:visible;}
+.ikhtisar-native .budget-v27 .budget-total-cards{gap:14px;}
+.ikhtisar-native .budget-v27 .budget-total-card{min-height:88px;border-radius:13px;}
+@media(max-width:1000px){.ikhtisar-native .budget-v27 .budget-overview-grid{grid-template-columns:1fr;}}
+
+/* V32: visual-fit adjustments to the approved October 2026 dashboard reference. */
+@media(min-width:1101px){
+ .ikhtisar-native .budget-v27{margin:16px 0 12px!important;padding:17px 13px 14px!important;border:1px solid #d6e7f9;background:linear-gradient(105deg,#fbffff,#f3faff)!important;border-radius:15px;}
+ .ikhtisar-native .budget-v27 .budget-overview-grid{grid-template-columns:minmax(0,1fr) minmax(0,1.01fr);gap:21px;align-items:stretch;}
+ .ikhtisar-native .budget-v27 .budget-pie-area{min-height:314px;justify-content:center;}
+ .ikhtisar-native .budget-v27 .budget-exploded-chart{width:100%;max-width:535px;max-height:324px;}
+ .ikhtisar-native .budget-v27 .budget-total-cards{gap:14px;grid-template-rows:repeat(3,minmax(0,1fr));}
+ .ikhtisar-native .budget-v27 .budget-total-card{padding:12px 15px;min-height:87px;border-radius:13px;gap:16px;}
+ .ikhtisar-native .budget-v27 .budget-card-icon{width:61px;height:61px;border-radius:50%;font-size:28px;}
+ .ikhtisar-native .budget-v27 .budget-card-main{gap:8px;}
+ .ikhtisar-native .budget-v27 .budget-card-main>b{font-weight:800;font-size:14px;color:#17387b;}
+ .ikhtisar-native .budget-v27 .budget-card-main>strong{font-size:clamp(18px,1.68vw,26px);letter-spacing:-.6px;color:#10368a;white-space:nowrap;}
+ .ikhtisar-native .budget-v27 .budget-card-side{min-width:130px;min-height:43px;}
+ .ikhtisar-native .budget-v27 .budget-card-side>span{font-size:15px;padding:9px 13px;}
+}
+@media(max-width:1100px){.budget-card-side{min-width:86px}.ikhtisar-native .budget-v27 .budget-card-main>strong{white-space:normal;}}
+/* V34 calibrated diagram and cards */
+@media(min-width:1101px){
+ .ikhtisar-native .budget-v27{margin-top:0;margin-bottom:0;padding:16px 12px 15px;min-height:336px;}
+ .ikhtisar-native .budget-v27 .budget-overview-grid{grid-template-columns: minmax(0,1fr) minmax(0,1fr);gap:16px;align-items:center}
+ .ikhtisar-native .budget-v27 .budget-exploded-chart{width:580px;max-width:none;height:312px;overflow:visible}
+ .ikhtisar-native .budget-v27 .budget-pie-area{width:100%;padding-left:2px;justify-content:center;align-items:flex-start}
+ .ikhtisar-native .budget-v27 .budget-total-cards{gap:16px}
+ .ikhtisar-native .budget-v27 .budget-total-card{height:90px;min-height:90px;padding:15px 17px;border-radius:14px;gap:19px}
+ .ikhtisar-native .budget-v27 .budget-card-icon{width:67px;height:67px;border-radius:50%;font-size:27px}
+ .ikhtisar-native .budget-v27 .budget-card-main{gap:10px}
+ .ikhtisar-native .budget-v27 .budget-card-main>b{font-size:15px;color:#093d90}
+ .ikhtisar-native .budget-v27 .budget-card-main>strong{font-size:25px;color:#143c97}
+ .ikhtisar-native .budget-v27 .budget-card-side{min-width:120px;height:44px}
+ .ikhtisar-native .budget-v27 .budget-card-side>span{font-size:15px}
+}
+
+@media(min-width:1101px){.ikhtisar-native .budget-v27 .budget-exploded-chart{transform:translate(-56px,-16px)}}
+
+/* V36: callout and layout fixes requested by the user */
+.ikhtisar-native .budget-v27 .budget-total-card .budget-card-main{flex:0 1 auto;max-width:340px;}
+.ikhtisar-native .budget-v27 .budget-total-card .budget-card-side{margin-left:12px;min-width:86px;flex:0 0 auto;padding-left:12px;}
+.ikhtisar-native .budget-v27 .budget-total-card{justify-content:flex-start;}
+@media(max-width:700px){.ikhtisar-native .budget-v27 .budget-total-card .budget-card-main{flex:1 1 auto;min-width:0}.ikhtisar-native .budget-v27 .budget-total-card .budget-card-side{margin-left:auto;min-width:0;padding-left:8px}}
+
+/* V38 - sesuai area biru gambar kedua: diagram besar, kartu lebar, persen di ujung kanan. */
+@media (min-width:1101px) {
+  .ikhtisar-native .budget-v27 {padding:15px 12px !important;min-height:320px!important;}
+  .ikhtisar-native .budget-v27 .budget-overview-grid {grid-template-columns:minmax(0,1fr) minmax(0,1.07fr)!important;gap:15px!important;align-items:center!important;}
+  .ikhtisar-native .budget-v27 .budget-pie-area {padding:0!important;align-items:flex-start!important;justify-content:center!important;overflow:visible!important;}
+  .ikhtisar-native .budget-v27 .budget-exploded-chart {width:630px!important;max-width:none!important;height:302px!important;transform:translate(14px,-5px)!important;overflow:visible!important;}
+  .ikhtisar-native .budget-v27 .budget-total-cards {grid-template-rows:repeat(3,minmax(0,1fr))!important;gap:15px!important;width:100%!important;}
+  .ikhtisar-native .budget-v27 .budget-total-card {min-height:85px!important;height:85px!important;padding:12px 16px!important;gap:18px!important;justify-content:flex-start!important;}
+  .ikhtisar-native .budget-v27 .budget-card-icon {width:60px!important;height:60px!important;flex:none!important;}
+  .ikhtisar-native .budget-v27 .budget-total-card .budget-card-main {flex:1 1 auto!important;min-width:0!important;max-width:none!important;gap:9px!important;}
+  .ikhtisar-native .budget-v27 .budget-card-main>b {font-size:14px!important;}
+  .ikhtisar-native .budget-v27 .budget-card-main>strong {font-size:clamp(16px,1.55vw,25px)!important;}
+  .ikhtisar-native .budget-v27 .budget-total-card .budget-card-side {margin-left:auto!important;min-width:105px!important;flex:0 0 105px!important;padding-left:16px!important;height:44px!important;border-left:2px solid #c5cfdc!important;justify-content:flex-end!important;}
+  .ikhtisar-native .budget-v27 .budget-card-side>span{font-size:15px!important;padding:8px 12px!important;}
+}
+@media (min-width:1101px) and (max-width:1360px){
+  .ikhtisar-native .budget-v27 .budget-exploded-chart{width:545px!important;transform:translate(0,-2px)!important;}
+  .ikhtisar-native .budget-v27 .budget-overview-grid{grid-template-columns:minmax(0,.94fr) minmax(0,1.06fr)!important;}
+}
