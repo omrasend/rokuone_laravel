@@ -40,11 +40,9 @@ User -> Login (NIP) -> Dashboard -> Pilih Tanggal Snapshot -> Lihat Data
 | id | bigint (PK) | Auto increment |
 | nip | string (18) | NIP 18 digit, unique |
 | name | string | Nama user |
-| email | string (nullable) | Email |
-| password | string (hashed) | Hash password |
-| role | string | admin / operator / viewer |
 | created_at | timestamp | |
 | updated_at | timestamp | |
+| last_login_at | timestamp (nullable) | Waktu login terakhir |
 
 ### Tabel: `report_snapshots`
 | Kolom | Tipe | Keterangan |
@@ -262,10 +260,9 @@ app/
 │   │   ├── DashboardController.php   # Dashboard data logic
 │   │   ├── ImportController.php      # Import data logic
 │   │   └── PageController.php
-│   └── Middleware/
-│       └── EnsureCanInput.php        # Cek role admin/operator
+│   └── Middleware/                    # (EnsureCanInput dihapus — full akses)
 ├── Models/
-│   ├── User.php                      # Model user + role check
+│   ├── User.php                      # Model user
 │   ├── ReportSnapshot.php            # Model snapshot
 │   ├── BudgetRealization.php         # Model realisasi
 │   ├── DeviasiRpd.php                # Model deviasi
@@ -284,7 +281,7 @@ resources/views/
 ├── auth/login.blade.php              # Halaman login
 ├── layouts/app.blade.php             # Layout utama (navbar, sidebar, footer, theme toggle)
 ├── dashboard/index.blade.php         # Dashboard utama
-├── dashboard.blade.php               # Legacy dashboard (PHP native, tidak dipakai)
+├── dashboard.blade.php               # (Tidak dipakai)
 ├── import/index.blade.php            # Halaman import data
 ├── home.blade.php                    # Halaman home
 ├── welcome.blade.php                 # Halaman welcome
