@@ -30,8 +30,11 @@
             --app-card: #131d2f;
             --app-border: #24344d;
         }
+        html[data-bs-theme="dark"] body {
+            background: #0b1120 !important;
+        }
         body {
-            background: var(--app-bg) !important;
+            background: var(--app-bg);
             color: var(--bs-body-color);
             min-height: 100vh;
             display: flex;
