@@ -31,7 +31,7 @@
             --app-border: #24344d;
         }
         body {
-            background: var(--app-bg);
+            background: var(--app-bg) !important;
             color: var(--bs-body-color);
             min-height: 100vh;
             display: flex;
