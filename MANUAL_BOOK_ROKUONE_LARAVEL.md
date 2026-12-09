@@ -13,7 +13,7 @@ Teknologi: Laravel 13, Bootstrap 5.3, SQLite, Docker
 ```
 User -> Login (NIP) -> Dashboard -> Pilih Tanggal Snapshot -> Lihat Data
                                               |
-                         [Admin/Operator] -> Input/Import Data Baru
+                         [User] -> Input/Import Data Baru
 ```
 
 ### Tahapan:
@@ -27,7 +27,7 @@ User -> Login (NIP) -> Dashboard -> Pilih Tanggal Snapshot -> Lihat Data
    - Realisasi Belanja per Eselon 1, Satker, Sumber Dana, Kegiatan, Kewenangan
    - Deviasi RPD
    - Peringkat KL
-5. **Input Data** (khusus admin/operator) — user bisa mengunggah file Excel (.xlsx) atau JSON untuk menambah snapshot baru.
+5. **Input Data** — user bisa mengunggah file Excel (.xlsx) atau JSON untuk menambah snapshot baru.
 6. **Logout** — user bisa keluar sistem kapan saja.
 
 ---
@@ -138,12 +138,8 @@ Skor Indikator Pelaksanaan Anggaran (IPA) tingkat KL dan Eselon 1.
 | 223456789012345678 | Rasendriya | admin |
 | 323456789012345678 | Indraprakoso | admin |
 
-### 3.4 Role & Hak Akses
-| Role | Akses |
-|------|-------|
-| admin | Full akses: lihat dashboard, input/import data, hapus snapshot |
-| operator | Lihat dashboard + input/import data (via middleware `can.input`) |
-| viewer | Lihat dashboard saja (tidak bisa input data) |
+### 3.4 Hak Akses
+Seluruh user yang terdaftar memiliki role admin dengan akses penuh — melihat dashboard, mengimpor data, dan menghapus snapshot. Sistem ini bersifat internal Biro Keuangan sehingga tidak ada pembatasan role untuk fitur tertentu.
 
 ### 3.5 Logout
 - Route: `/logout` (POST)
@@ -190,7 +186,7 @@ Tombol toggle di pojok kanan atas navbar untuk mengganti tema gelap/terang (disi
 ## 5. Alur Import Data
 
 ### 5.1 Akses
-Halaman import hanya bisa diakses oleh user dengan role **admin** atau **operator** (diperiksa oleh middleware `EnsureCanInput`).
+Halaman import dapat diakses oleh seluruh user yang telah login. Middleware `EnsureCanInput` dinonaktifkan karena sistem bersifat internal.
 
 ### 5.2 Form Input
 - Route: GET `/import`
