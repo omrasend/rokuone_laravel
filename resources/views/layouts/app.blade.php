@@ -25,13 +25,14 @@
             --app-border: #e2e8f0;
             --app-accent: #ea580c;
         }
-        [data-bs-theme="dark"] {
-            --app-bg: #0b1120;
+        [data-bs-theme="dark"], html[data-theme="dark"] {
+            --app-bg: #0a0f1a;
             --app-card: #131d2f;
             --app-border: #24344d;
         }
-        html[data-bs-theme="dark"] body {
-            background: #0b1120 !important;
+        html[data-bs-theme="dark"] body,
+        html[data-theme="dark"] body {
+            background: #0a0f1a !important;
         }
         body {
             background: var(--app-bg);
