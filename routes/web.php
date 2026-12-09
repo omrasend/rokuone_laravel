@@ -17,10 +17,8 @@ Route::post('/logout', [AuthController::class, 'logout'])->name('logout')->middl
 Route::middleware('auth')->group(function () {
     Route::get('/', [DashboardController::class, 'index'])->name('dashboard');
 
-    // Management & Input Data routes (Restricted to roles: admin, operator)
-    Route::middleware('can.input')->group(function () {
-        Route::get('/import', [ImportController::class, 'index'])->name('import.index');
-        Route::post('/import', [ImportController::class, 'store'])->name('import.store');
-        Route::delete('/import/{snapshot}', [ImportController::class, 'destroy'])->name('import.destroy');
-    });
+    // Management & Input Data (full access — internal)
+    Route::get('/import', [ImportController::class, 'index'])->name('import.index');
+    Route::post('/import', [ImportController::class, 'store'])->name('import.store');
+    Route::delete('/import/{snapshot}', [ImportController::class, 'destroy'])->name('import.destroy');
 });

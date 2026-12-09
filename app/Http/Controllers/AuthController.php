@@ -33,7 +33,7 @@ class AuthController extends Controller
         $request->session()->regenerate();
 
         return redirect()->intended(route('dashboard'))
-            ->with('success', 'Selamat datang, ' . $user->name . '! (' . strtoupper($user->role) . ')');
+            ->with('success', 'Selamat datang, ' . $user->name . '!');
     }
 
     public function logout(Request $request): RedirectResponse

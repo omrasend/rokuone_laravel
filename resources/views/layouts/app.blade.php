@@ -25,8 +25,13 @@
             --app-border: #e2e8f0;
             --app-accent: #ea580c;
         }
+        [data-bs-theme="dark"] {
+            --app-bg: #0b1120;
+            --app-card: #131d2f;
+            --app-border: #24344d;
+        }
         body {
-            background-color: var(--app-bg);
+            background: var(--app-bg);
             color: var(--bs-body-color);
             min-height: 100vh;
             display: flex;
@@ -37,9 +42,6 @@
             height: 42px;
             object-fit: contain;
         }
-        .badge-role-admin { background-color: #dc2626; color: white; }
-        .badge-role-operator { background-color: #ea580c; color: white; }
-        .badge-role-viewer { background-color: #2563eb; color: white; }
         .stat-card {
             background: var(--app-card);
             border: 1px solid var(--app-border);
@@ -102,13 +104,11 @@
                         </a>
                     </li>
                     @auth
-                        @if(Auth::user()->canInput())
-                            <li class="nav-item">
-                                <a class="nav-link {{ request()->routeIs('import.*') ? 'active fw-semibold' : '' }}" href="{{ route('import.index') }}">
-                                    <i class="bi bi-cloud-arrow-up-fill me-1"></i> Input / Kelola Data
-                                </a>
-                            </li>
-                        @endif
+                        <li class="nav-item">
+                            <a class="nav-link {{ request()->routeIs('import.*') ? 'active fw-semibold' : '' }}" href="{{ route('import.index') }}">
+                                <i class="bi bi-cloud-arrow-up-fill me-1"></i> Input / Kelola Data
+                            </a>
+                        </li>
                     @endauth
                 </ul>
 
@@ -124,17 +124,10 @@
                             <button class="btn btn-sm btn-outline-secondary dropdown-toggle d-flex align-items-center gap-2" type="button" data-bs-toggle="dropdown">
                                 <i class="bi bi-person-circle fs-6"></i>
                                 <span>{{ Auth::user()->name }}</span>
-                                <span class="badge badge-role-{{ Auth::user()->role }} text-uppercase" style="font-size: 0.65rem;">
-                                    {{ Auth::user()->role }}
-                                </span>
+                                
                             </button>
                             <ul class="dropdown-menu dropdown-menu-end shadow">
-                                <li class="dropdown-header">Hak Akses: <strong>{{ ucfirst(Auth::user()->role) }}</strong></li>
-                                @if(Auth::user()->canInput())
-                                    <li><a class="dropdown-item" href="{{ route('import.index') }}"><i class="bi bi-upload me-2"></i>Input / Unggah Excel</a></li>
-                                @else
-                                    <li><span class="dropdown-item-text text-muted small"><i class="bi bi-eye me-2"></i>Hanya Membaca Data</span></li>
-                                @endif
+                                <li><a class="dropdown-item" href="{{ route('import.index') }}"><i class="bi bi-upload me-2"></i>Input / Unggah Excel</a></li>
                                 <li><hr class="dropdown-divider"></li>
                                 <li>
                                     <form action="{{ route('logout') }}" method="POST">

@@ -17,7 +17,6 @@ return new class extends Migration
 
         Schema::table('users', function (Blueprint $table) {
             $table->string('nip', 18)->nullable(false)->change();
-            $table->string('email')->nullable()->change();
         });
     }
 
@@ -25,7 +24,6 @@ return new class extends Migration
     {
         Schema::table('users', function (Blueprint $table) {
             $table->dropColumn('nip');
-            $table->string('email')->nullable(false)->change();
         });
     }
 };
