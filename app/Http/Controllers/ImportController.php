@@ -11,6 +11,8 @@ use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\DB;
 use Illuminate\View\View;
+use PhpOffice\PhpSpreadsheet\IOFactory;
+use PhpOffice\PhpSpreadsheet\Shared\Date;
 
 class ImportController extends Controller
 {
@@ -47,20 +49,7 @@ class ImportController extends Controller
             if ($ext === 'json') {
                 $data = json_decode(file_get_contents($uploadedFile->getRealPath()), true);
             } elseif ($ext === 'xlsx') {
-                // If xlsx, run python smart_import or convert script if available
-                $tempPath = $uploadedFile->getRealPath();
-                $tempJson = tempnam(sys_get_temp_dir(), 'roku_import_');
-                $scriptPath = base_path('scripts/convert_excel.py');
-
-                if (file_exists($scriptPath)) {
-                    $cmd = sprintf('python3 %s %s %s 2>&1', escapeshellarg($scriptPath), escapeshellarg($tempPath), escapeshellarg($tempJson));
-                    exec($cmd, $output, $returnCode);
-
-                    if ($returnCode === 0 && file_exists($tempJson)) {
-                        $data = json_decode(file_get_contents($tempJson), true);
-                    }
-                    @unlink($tempJson);
-                }
+                $data = $this->convertExcelToArray($uploadedFile->getRealPath());
             }
         } elseif ($request->filled('json_content')) {
             $data = json_decode($request->input('json_content'), true);
@@ -220,6 +209,164 @@ class ImportController extends Controller
             DB::rollBack();
             return back()->withErrors(['file' => 'Gagal memproses data: ' . $e->getMessage()])->withInput();
         }
+    }
+
+    /**
+     * Convert .xlsx to the expected array structure using PhpSpreadsheet.
+     */
+    private function convertExcelToArray(string $path): ?array
+    {
+        try {
+            $spreadsheet = IOFactory::load($path);
+        } catch (\Throwable $e) {
+            return null;
+        }
+
+        $wb = $spreadsheet->getSheetNames();
+        $sheets = [];
+        foreach ($wb as $name) {
+            $sheets[strtolower(trim($name))] = $name;
+        }
+
+        $s = function ($v) { return is_null($v) ? null : trim((string)$v); };
+        $n = function ($v) {
+            if (is_null($v) || $v === '') return 0.0;
+            if (is_numeric($v)) return (float)$v;
+            $t = trim(str_replace(['Rp', ' '], '', (string)$v));
+            if (str_contains($t, '%')) $t = str_replace('%', '', $t);
+            // Indonesian thousands/decimal
+            if (str_contains($t, ',') && str_contains($t, '.')) $t = str_replace('.', '', str_replace(',', '.', $t));
+            elseif (str_contains($t, ',')) $t = str_replace(',', '.', $t);
+            elseif (substr_count($t, '.') > 1) $t = str_replace('.', '', $t);
+            return is_numeric($t) ? (float)$t : 0.0;
+        };
+        $v = function ($ws, $r, $c) { return $ws->getCell([$c, $r])->getValue(); };
+
+        $data = [];
+
+        // Helper: get worksheet by lowercase alias
+        $getSheet = function (array $aliases) use ($spreadsheet, $sheets) {
+            foreach ($aliases as $a) {
+                if (isset($sheets[$a])) return $spreadsheet->getSheetByName($sheets[$a]);
+            }
+            return null;
+        };
+
+        // ---- IPA ----
+        foreach ([['ikpa kl', 'ipa kl'] => 'ipa_kl', ['ikpa eselon 1', 'ipa eselon 1'] => 'ipa_eselon1'] as $aliases => $key) {
+            $ws = $getSheet($aliases);
+            if (!$ws) continue;
+            $rows = [];
+            foreach ($ws->getRowIterator(8) as $row) {
+                $r = $row->getRowIndex();
+                if (strtoupper(trim((string)$v($ws, $r, 5) ?: '')) !== 'NILAI') continue;
+                $rows[] = [
+                    'no' => $s($v($ws, $r, 1)), 'periode' => $s($v($ws, $r, 2)), 'kode' => $s($v($ws, $r, 3)), 'nama' => $s($v($ws, $r, 4)),
+                    'revisi_dipa' => $n($v($ws, $r, 6)), 'deviasi_hal_iii' => $n($v($ws, $r, 7)), 'nilai_perencanaan' => $n($v($ws, $r, 8)),
+                    'penyerapan' => $n($v($ws, $r, 9)), 'belanja_kontraktual' => $n($v($ws, $r, 10)), 'penyelesaian_tagihan' => $n($v($ws, $r, 11)),
+                    'pengelolaan_up_tup' => $n($v($ws, $r, 12)), 'nilai_pelaksanaan' => $n($v($ws, $r, 13)), 'capaian_output' => $n($v($ws, $r, 14)),
+                    'nilai_hasil' => $n($v($ws, $r, 15)), 'nilai_total' => $n($v($ws, $r, 16)), 'konversi_bobot' => $s($v($ws, $r, 17)),
+                    'dispensasi_spm' => $n($v($ws, $r, 18)), 'nilai_akhir' => $n($v($ws, $r, 19)),
+                ];
+            }
+            $data[$key] = $rows;
+        }
+
+        // ---- Budget sheets ----
+        $types = ['Pegawai', 'Barang', 'Modal', 'Beban Bunga', 'Subsidi', 'Hibah', 'Bansos', 'Lain-Lain', 'Transfer'];
+        $sheetmap = [
+            'rb per bagian anggaran' => 'bagian_anggaran', 'rb eselon 1' => 'eselon1',
+            'rb per jenis kegiatan' => 'jenis_kegiatan', 'rb per jenis kewenangan' => 'jenis_kewenangan',
+            'rb satker' => 'satker', 'rb per sumber dana' => 'sumber_dana',
+        ];
+        foreach ($sheetmap as $sheetName => $key) {
+            $ws = $getSheet([$sheetName]);
+            if (!$ws) continue;
+            $records = []; $current = null;
+            foreach ($ws->getRowIterator(7) as $row) {
+                $r = $row->getRowIndex();
+                $name = $s($v($ws, $r, 2));
+                if ($name) $current = $name;
+                $status = $s($v($ws, $r, 3));
+                if ($current && $status && in_array(strtoupper($status), ['PAGU', 'REALISASI', 'SISA'])) {
+                    $rec = ['nama' => $current, 'status' => strtoupper($status)];
+                    foreach ($types as $j => $t) {
+                        $rec[strtolower(str_replace(' ', '_', $t))] = $n($v($ws, $r, 4 + $j));
+                    }
+                    $rec['total'] = $n($v($ws, $r, 13));
+                    $records[] = $rec;
+                }
+            }
+            $grouped = [];
+            foreach ($records as $rec) {
+                $grouped[$rec['nama']][$rec['status']] = $rec;
+            }
+            $out = [];
+            foreach ($grouped as $name => $g) {
+                $pg = $g['PAGU'] ?? []; $rl = $g['REALISASI'] ?? []; $ss = $g['SISA'] ?? [];
+                if (!$pg && !$rl) continue;
+                $pagu = $pg['total'] ?? 0; $real = $rl['total'] ?? 0; $sisa = $ss['total'] ?? max(0, $pagu - $real);
+                $jenis = [];
+                foreach ($types as $t) {
+                    $k = strtolower(str_replace(' ', '_', $t));
+                    $jenis[$k] = [
+                        'pagu' => $pg[$k] ?? 0, 'realisasi' => $rl[$k] ?? 0, 'sisa' => $ss[$k] ?? 0,
+                    ];
+                }
+                $out[] = ['nama' => $name, 'pagu' => $pagu, 'realisasi' => $real, 'sisa' => $sisa, 'jenis' => $jenis];
+            }
+            $data[$key] = $out;
+        }
+
+        // ---- Deviasi sheets ----
+        foreach (['deviasi' => 'deviasi', 'deviasi pegawai' => 'deviasi_pegawai', 'deviasi barang' => 'deviasi_barang', 'deviasi modal' => 'deviasi_modal'] as $sn => $key) {
+            $ws = $getSheet([$sn]);
+            if (!$ws) continue;
+            // Find header row
+            $headerRow = null;
+            foreach ($ws->getRowIterator() as $row) {
+                $r = $row->getRowIndex();
+                $c2 = strtoupper(trim((string)$v($ws, $r, 2) ?: ''));
+                if ($c2 === 'KDPDTT') {
+                    $c3 = strtoupper(trim((string)$v($ws, $r, 3) ?: ''));
+                    if ($c3 === 'JAN' || $c3 === 'JAN') {
+                        $headerRow = $r;
+                        break;
+                    }
+                }
+            }
+            if (!$headerRow) continue;
+            $months = []; $series = ['rpd' => [], 'realisasi' => [], 'deviasi' => []];
+            for ($col = 3; $col <= $ws->getHighestColumn(); $col++) {
+                $month = $s($v($ws, $headerRow, $col));
+                if (!$month || !in_array(strtoupper($month), ['JAN','FEB','MAR','APR','MEI','JUN','JUL','AGS','SEP','SEPT','OKT','NOV','DES'])) continue;
+                $months[] = $month;
+                foreach (['rpd', 'realisasi', 'deviasi'] as $j => $k) {
+                    $cell = $v($ws, $headerRow + 1 + $j, $col);
+                    $series[$k][] = (is_null($cell) || $cell === '' || (is_string($cell) && str_starts_with($cell, '#'))) ? null : $n($cell) * 100;
+                }
+            }
+            $data[$key] = ['months' => $months, 'series' => $series];
+        }
+
+        // ---- Peringkat KL ----
+        $ws = $getSheet(['peringkat kl']);
+        if ($ws) {
+            $data['peringkat_kl'] = $v($ws, 1, 1);
+        }
+
+        // ---- Summary ----
+        $ba = $data['bagian_anggaran'][0] ?? [];
+        $p = (float)($ba['pagu'] ?? 0);
+        $r = (float)($ba['realisasi'] ?? 0);
+        $data['summary'] = [
+            'pagu' => $p, 'realisasi' => $r, 'sisa' => (float)($ba['sisa'] ?? max(0, $p - $r)),
+            'persentase' => $p ? round($r / $p * 100, 2) : 0,
+            'jumlah_eselon1' => count($data['eselon1'] ?? []),
+            'jumlah_satker' => count($data['satker'] ?? []),
+        ];
+
+        return $data;
     }
 
     public function destroy(ReportSnapshot $snapshot): RedirectResponse
