@@ -50,7 +50,7 @@ class ImportController extends Controller
                 // If xlsx, run python smart_import or convert script if available
                 $tempPath = $uploadedFile->getRealPath();
                 $tempJson = tempnam(sys_get_temp_dir(), 'roku_import_');
-                $scriptPath = '/home/omrasend/File_lokal/rokuone_dashboard/convert_excel.py';
+                $scriptPath = base_path('scripts/convert_excel.py');
 
                 if (file_exists($scriptPath)) {
                     $cmd = sprintf('python3 %s %s %s 2>&1', escapeshellarg($scriptPath), escapeshellarg($tempPath), escapeshellarg($tempJson));
